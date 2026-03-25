@@ -6,7 +6,7 @@ class Game(Renderer):
     def __init__(self, w, h):
         super().__init__(w, h)
 
-        self.player = Player(w)
+        self.player = Player(w, n_rays=29)
         self.projectiles = []
 
         self.t_spawn = 0.2
@@ -53,11 +53,14 @@ class Game(Renderer):
         for i, r in enumerate(self.player.rays):
             x_ = r*math.cos(math.pi*2*i/self.player.n_rays)
             y_ = r*math.sin(math.pi*2*i/self.player.n_rays)
-            pygame.draw.line(self.screen, (55, 200, 55), (px, py), (px+x_, py+y_), 2)
+            pygame.draw.line(self.screen, (0, 105, 0) if r == self.player.max_ray else (55, 200, 55), (px, py), (px+x_, py+y_), 2)
 
+        pygame.draw.circle(self.screen, (0, 0, 100), (px+self.w/500, py+self.w/500), self.player.radius)
         pygame.draw.circle(self.screen, (55, 55, 200), (px, py), self.player.radius)
+        pygame.draw.circle(self.screen, (0, 0, 100), (px, py), self.player.radius, 1)
 
         for p in self.projectiles:
+            pygame.draw.circle(self.screen, (100, 0, 0), (p.x+self.w/500, p.y+self.w/500), p.radius)
             pygame.draw.circle(self.screen, (200, 55, 55), (p.x, p.y), p.radius)
 
         pygame.display.flip()

@@ -3,8 +3,8 @@ from physics import *
 
 
 class Player:
-    def __init__(self, w, n_rays=20, max_ray=None, speed=2000):
-        self.speed = speed
+    def __init__(self, w, n_rays=20, max_ray=None, speed=4000):
+        self.speed = speed*w/1000
         self.radius = w*0.03
 
         self.x = w/2
@@ -42,7 +42,7 @@ class Player:
 
 
 class Projectile:
-    def __init__(self, w, speed=280):
+    def __init__(self, w, speed=560):
         ang = random.random()*math.pi*2
 
         self.radius = w*0.015
@@ -50,8 +50,8 @@ class Projectile:
         self.x = math.cos(ang) * w * math.sqrt(2) + w/2
         self.y = math.sin(ang) * w * math.sqrt(2) + w/2
 
-        self.dx = -speed*math.cos(ang+random.random()*0.2-0.1)
-        self.dy = -speed*math.sin(ang+random.random()*0.2-0.1)
+        self.dx = -math.cos(ang+random.random()*0.2-0.1)*speed*w/1000
+        self.dy = -math.sin(ang+random.random()*0.2-0.1)*speed*w/1000
 
     def update(self, p: Player, dt):
         self.x += self.dx*dt
