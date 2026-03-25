@@ -3,7 +3,7 @@ import math
 
 
 class Renderer:
-    def __init__(self, w, h, fps=60, flags=0):
+    def __init__(self, w, h, text, fps=60, flags=0):
         if not pygame.get_init():
             pygame.init()
 
@@ -13,6 +13,7 @@ class Renderer:
 
         self.screen = pygame.display.set_mode((w, h), flags)
         self.clock = pygame.time.Clock()
+        pygame.display.set_caption(text)
 
         self.keylistener = {}
         self.running = False
